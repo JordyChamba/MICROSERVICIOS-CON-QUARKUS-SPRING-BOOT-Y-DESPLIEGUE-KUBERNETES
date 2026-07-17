@@ -1,0 +1,64 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: app-customers
+  sql:
+    init:
+      mode: always
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/books_db_customers
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  cloud:
+    compatibility-verifier:
+      enabled: false
+    consul:
+      host: ${CONSUL_HOST:localhost}
+      port: ${CONSUL_PORT:8500}
+      discovery:
+        register: ${CONSUL_DISCOVERY_REGISTER:false}
+        register-health-check: false
+        service-name: app-customers
+        tags:
+          - framework=springboot-4.1.0
+          - traefik.enable=true
+          - traefik.http.routers.router-app-customers.rule=PathPrefix(`/app-customers`)
+          - traefik.http.routers.router-app-customers.middlewares=middleware-customers@consulcatalog
+          - traefik.http.middlewares.middleware-customers.stripprefix.prefixes=/app-customers
+
+management:
+  endpoint:
+    health:
+      enabled: true
+      show-details: always
+    prometheus:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - prometheus
+          - info
+  health:
+    db:
+      enabled: true
+    consul:
+      enabled: true
+  prometheus:
+    metrics:
+      export:
+        enabled: true

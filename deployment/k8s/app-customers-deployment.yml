@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-customers
+  namespace: books-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app-customers
+  template:
+    metadata:
+      labels:
+        app: app-customers
+    spec:
+      containers:
+        - name: app-customers
+          image: jpchamba/app-customers:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: books-config
+            - secretRef:
+                name: books-secret
+          env:
+            - name: JAVA_TOOL_OPTIONS
+              value: "-Dserver.port=8080 -Dspring.cloud.consul.host=consul -Dspring.cloud.consul.port=8500 -Dspring.sql.init.mode=always -Dspring.jpa.defer-datasource-initialization=true"
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "200m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-customers
+  namespace: books-app
+spec:
+  type: ClusterIP
+  selector:
+    app: app-customers
+  ports:
+    - port: 8080
+      targetPort: 8080

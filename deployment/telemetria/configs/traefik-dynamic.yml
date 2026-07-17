@@ -1,0 +1,47 @@
+http:
+  routers:
+    authors:
+      rule: "PathPrefix(`/app-authors`)"
+      middlewares:
+        - strip-authors
+      service: authors-service
+
+    books:
+      rule: "PathPrefix(`/app-books`)"
+      middlewares:
+        - strip-books
+      service: books-service
+
+    customers:
+      rule: "PathPrefix(`/app-customers`)"
+      middlewares:
+        - strip-customers
+      service: customers-service
+
+  middlewares:
+    strip-authors:
+      stripPrefix:
+        prefixes:
+          - "/app-authors"
+    strip-books:
+      stripPrefix:
+        prefixes:
+          - "/app-books"
+    strip-customers:
+      stripPrefix:
+        prefixes:
+          - "/app-customers"
+
+  services:
+    authors-service:
+      loadBalancer:
+        servers:
+          - url: "http://authors:8070"
+    books-service:
+      loadBalancer:
+        servers:
+          - url: "http://books:8080"
+    customers-service:
+      loadBalancer:
+        servers:
+          - url: "http://customers:8090"

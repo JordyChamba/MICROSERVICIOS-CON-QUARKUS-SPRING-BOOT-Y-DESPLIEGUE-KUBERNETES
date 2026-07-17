@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-authors
+  namespace: books-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app-authors
+  template:
+    metadata:
+      labels:
+        app: app-authors
+    spec:
+      containers:
+        - name: app-authors
+          image: jpchamba/app-authors:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: books-config
+            - secretRef:
+                name: books-secret
+          livenessProbe:
+            httpGet:
+              path: /q/health/live
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /q/health/ready
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "200m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-authors
+  namespace: books-app
+spec:
+  type: ClusterIP
+  selector:
+    app: app-authors
+  ports:
+    - port: 8080
+      targetPort: 8080
