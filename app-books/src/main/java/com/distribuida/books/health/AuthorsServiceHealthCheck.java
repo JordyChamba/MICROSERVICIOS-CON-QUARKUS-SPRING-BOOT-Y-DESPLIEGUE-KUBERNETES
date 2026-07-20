@@ -11,6 +11,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 
+@Readiness
 @ApplicationScoped
 public class AuthorsServiceHealthCheck implements HealthCheck {
 
@@ -26,7 +27,7 @@ public class AuthorsServiceHealthCheck implements HealthCheck {
     @ConfigProperty(name = "consul.port", defaultValue = "8500")
     Integer consulPort;
 
-    @Readiness
+    @Override
     public HealthCheckResponse call() {
         HealthCheckResponseBuilder builder = HealthCheckResponse.named("app-authors service");
 

@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: app-customers
-          image: jpchamba/app-customers:latest
+          image: kaandradec2/app-customers:latest
           ports:
             - containerPort: 8080
           envFrom:

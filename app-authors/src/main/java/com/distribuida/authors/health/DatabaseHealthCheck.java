@@ -1,46 +1,34 @@
 package com.distribuida.authors.health;
 
-import org.eclipse.microprofile.health.HealthCheck;
-import org.eclipse.microprofile.health.HealthCheckResponse;
-import org.eclipse.microprofile.health.Liveness;
-import org.eclipse.microprofile.health.Readiness;
-
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import javax.sql.DataSource;
-import java.sql.Connection;
-import java.sql.SQLException;
+import org.eclipse.microprofile.health.HealthCheck;
+import org.eclipse.microprofile.health.HealthCheckResponse;
+import org.eclipse.microprofile.health.Readiness;
 
+import javax.sql.DataSource;
+
+@Readiness
 @ApplicationScoped
 public class DatabaseHealthCheck implements HealthCheck {
 
     @Inject
     DataSource dataSource;
 
-    @Liveness
-    public HealthCheckResponse liveness() {
-        return HealthCheckResponse.up("app-authors is alive").build();
-    }
-
-    @Readiness
-    public HealthCheckResponse readiness() {
-        try (Connection conn = dataSource.getConnection()) {
-            if (conn.isValid(5)) {
-                return HealthCheckResponse.named("app-authors readiness")
-                        .up()
-                        .withData("database", "up")
-                        .build();
-            }
-        } catch (SQLException e) {
-            return HealthCheckResponse.named("app-authors readiness")
+    @Override
+    public HealthCheckResponse call() {
+        try (var conn = dataSource.getConnection()) {
+            var valid = conn.isValid(2);
+            return HealthCheckResponse.named("Database connection")
+                    .status(valid)
+                    .withData("database", "PostgreSQL")
+                    .withData("service", "app-authors")
+                    .build();
+        } catch (Exception e) {
+            return HealthCheckResponse.named("Database connection")
                     .down()
-                    .withData("database", "down")
                     .withData("error", e.getMessage())
                     .build();
         }
-        return HealthCheckResponse.named("app-authors readiness")
-                .down()
-                .withData("database", "connection invalid")
-                .build();
     }
 }

@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: app-web
-          image: jpchamba/app-web:latest
+          image: kaandradec2/app-web:latest
           ports:
             - containerPort: 80
           resources:
