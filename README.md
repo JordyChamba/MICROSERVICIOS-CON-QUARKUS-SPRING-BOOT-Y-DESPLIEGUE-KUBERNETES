@@ -2,11 +2,11 @@
 
 ## 1. Integrantes
 
-| Nombre | Cedula |
-|--------|--------|
-| COMPLETAR NOMBRE | COMPLETAR CEDULA |
-| COMPLETAR NOMBRE | COMPLETAR CEDULA |
-| COMPLETAR NOMBRE | COMPLETAR CEDULA |
+| Nombre                         | Cedula     |
+|--------------------------------|------------|
+| Jordy Pedro Chamba Carrión     | 1725322281 |
+| Rensso Nicolay Parra Vasquez   | 1726583246 |
+| Kevin Anthony Andrade Cárdenas | 0402068555 |
 
 
 ## 2. Arquitectura

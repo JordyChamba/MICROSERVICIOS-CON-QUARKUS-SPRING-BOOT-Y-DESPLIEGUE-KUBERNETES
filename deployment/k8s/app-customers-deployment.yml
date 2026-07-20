@@ -27,6 +27,14 @@ spec:
               value: "-Dserver.port=8080 -Dspring.cloud.consul.host=consul -Dspring.cloud.consul.port=8500 -Dspring.sql.init.mode=never -Dspring.jpa.defer-datasource-initialization=true"
             - name: CONSUL_DISCOVERY_REGISTER
               value: "true"
+            - name: SPRING_CLOUD_CONSUL_DISCOVERY_HOSTNAME
+              value: "app-customers"
+            - name: SPRING_CLOUD_CONSUL_DISCOVERY_INSTANCE_ID
+              value: "app-customers-${POD_NAME}"
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
           livenessProbe:
             httpGet:
               path: /actuator/health/liveness
