@@ -25,6 +25,8 @@ spec:
           env:
             - name: JAVA_TOOL_OPTIONS
               value: "-Dserver.port=8080 -Dspring.cloud.consul.host=consul -Dspring.cloud.consul.port=8500 -Dspring.sql.init.mode=never -Dspring.jpa.defer-datasource-initialization=true"
+            - name: CONSUL_DISCOVERY_REGISTER
+              value: "true"
           livenessProbe:
             httpGet:
               path: /actuator/health/liveness

@@ -25,6 +25,9 @@ spec:
               mountPath: /var/run
             - name: nginx-conf-d
               mountPath: /etc/nginx/conf.d
+            - name: nginx-config
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
           resources:
             requests:
               memory: "64Mi"
@@ -39,6 +42,9 @@ spec:
           emptyDir: {}
         - name: nginx-conf-d
           emptyDir: {}
+        - name: nginx-config
+          configMap:
+            name: nginx-config
 
 ---
 apiVersion: v1

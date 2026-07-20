@@ -10,7 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/customers")
-@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:5174", "https://*.apps.sandbox-m2.ll98.p1.openshiftapps.com", "https://*.apps.sandbox-ocp4-17.openshiftapps.com"})
+@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:5174", "https://*.apps.sandbox-m2.ll98.p1.openshiftapps.com", "https://*.apps.sandbox-ocp4-17.openshiftapps.com", "https://*.apps.rm2.thpm.p1.openshiftapps.com", "https://*.apps.kaandradec-dev.rm2.thpm.p1.openshiftapps.com"})
 public class CustomerRest {
 
     private final CustomerRepository customerRepository;
