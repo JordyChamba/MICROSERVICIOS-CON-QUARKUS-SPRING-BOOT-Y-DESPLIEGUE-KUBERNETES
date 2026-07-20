@@ -14,9 +14,17 @@ spec:
     spec:
       containers:
         - name: app-web
-          image: kaandradec2/app-web:latest
+          image: kaandradec2/app-web:v3-port8080
+          imagePullPolicy: Always
           ports:
-            - containerPort: 80
+            - containerPort: 8080
+          volumeMounts:
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
+            - name: nginx-run
+              mountPath: /var/run
+            - name: nginx-conf-d
+              mountPath: /etc/nginx/conf.d
           resources:
             requests:
               memory: "64Mi"
@@ -24,6 +32,13 @@ spec:
             limits:
               memory: "128Mi"
               cpu: "200m"
+      volumes:
+        - name: nginx-cache
+          emptyDir: {}
+        - name: nginx-run
+          emptyDir: {}
+        - name: nginx-conf-d
+          emptyDir: {}
 
 ---
 apiVersion: v1
@@ -36,4 +51,4 @@ spec:
     app: app-web
   ports:
     - port: 80
-      targetPort: 80
+      targetPort: 8080

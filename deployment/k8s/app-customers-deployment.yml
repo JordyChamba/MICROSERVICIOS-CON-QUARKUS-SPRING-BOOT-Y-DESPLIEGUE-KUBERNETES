@@ -24,19 +24,20 @@ spec:
                 name: books-secret
           env:
             - name: JAVA_TOOL_OPTIONS
-              value: "-Dserver.port=8080 -Dspring.cloud.consul.host=consul -Dspring.cloud.consul.port=8500 -Dspring.sql.init.mode=always -Dspring.jpa.defer-datasource-initialization=true"
+              value: "-Dserver.port=8080 -Dspring.cloud.consul.host=consul -Dspring.cloud.consul.port=8500 -Dspring.sql.init.mode=never -Dspring.jpa.defer-datasource-initialization=true"
           livenessProbe:
             httpGet:
               path: /actuator/health/liveness
               port: 8080
-            initialDelaySeconds: 15
-            periodSeconds: 10
+            initialDelaySeconds: 60
+            periodSeconds: 15
+            failureThreshold: 5
           readinessProbe:
             httpGet:
               path: /actuator/health/readiness
               port: 8080
-            initialDelaySeconds: 10
-            periodSeconds: 5
+            initialDelaySeconds: 30
+            periodSeconds: 10
           resources:
             requests:
               memory: "256Mi"
