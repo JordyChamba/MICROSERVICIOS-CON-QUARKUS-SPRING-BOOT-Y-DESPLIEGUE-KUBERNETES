@@ -2,7 +2,6 @@ apiVersion: route.openshift.io/v1
 kind: Route
 metadata:
   name: app-web-route
-  namespace: books-app
 spec:
   to:
     kind: Service
@@ -17,7 +16,6 @@ apiVersion: route.openshift.io/v1
 kind: Route
 metadata:
   name: traefik-route
-  namespace: books-app
 spec:
   to:
     kind: Service

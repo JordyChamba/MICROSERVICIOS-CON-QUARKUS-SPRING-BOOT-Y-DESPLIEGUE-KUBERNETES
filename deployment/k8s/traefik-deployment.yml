@@ -2,7 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: traefik
-  namespace: books-app
 spec:
   replicas: 1
   selector:
@@ -23,13 +22,13 @@ spec:
             - "--providers.consulCatalog.refreshInterval=5s"
             - "--providers.consulCatalog.exposedByDefault=false"
             - "--providers.consulCatalog.endpoint.address=consul:8500"
-            - "--entrypoints.http.address=:80"
-            - "--entrypoints.traefik.address=:8080"
+            - "--entrypoints.http.address=:8888"
+            - "--entrypoints.traefik.address=:9090"
           ports:
             - name: http
-              containerPort: 80
+              containerPort: 8888
             - name: admin
-              containerPort: 8080
+              containerPort: 9090
           resources:
             requests:
               memory: "128Mi"
@@ -43,15 +42,14 @@ apiVersion: v1
 kind: Service
 metadata:
   name: traefik
-  namespace: books-app
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - name: http
       port: 80
-      targetPort: 80
+      targetPort: 8888
     - name: admin
       port: 8080
-      targetPort: 8080
+      targetPort: 9090
   selector:
     app: traefik
